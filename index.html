@@ -314,9 +314,9 @@ var PRESET_ROUTES=[
 ];
 /* Parcours d'entraînement spécifiques : séances guidées au temps. Les
    programmes doux (récupération, échauffement, jour off) gardent un
-   braquet doux ; le programme « Grandes montées » est au contraire
-   volontairement très dur, avec des phases explicites résistance +
-   plateau/vitesse. Dans tous les cas, une consigne est maintenue au
+   braquet doux ; les programmes durs (Col, Force et détente) ont au
+   contraire des phases explicites résistance + plateau/vitesse.
+   Dans tous les cas, une consigne est maintenue au
    moins trois minutes (voir CONSIGNE_HOLD_S). */
 var PROGRAMS=[
   {id:"program-recup",durationS:20*60,
@@ -345,38 +345,15 @@ var PROGRAMS=[
      {untilS:5*60,label:"Échauffement doux",resistance:1,cadence:75},
      {untilS:28*60,label:"Endurance douce (tu dois pouvoir parler)",resistance:2,cadence:84},
      {untilS:35*60,label:"Retour au calme",resistance:1,cadence:70}]},
-  {id:"program-grandes-montees",durationS:30*60,
-   tagline:"Pousser au max pour progresser dans les grandes montées : trois montées de six minutes, résistance et braquet très durs, séparées par des relâches actives. Dur, mais progressif : la première montée s'installe, la dernière est à fond.",
-   effort:{intensityPct:120,cadenceOffset:0,resistanceShift:0},
-   route:makeRoute("program-grandes-montees","Grandes montées — à fond","30 minutes pour apprendre à tenir les grandes montées : départ soutenu mais contrôlé, trois montées de six minutes de plus en plus dures (résistance 4 puis 5, grand plateau vitesse 3 puis 4), relâches actives entre les montées pour récupérer sans s'arrêter, retour au calme actif. Gestion de l'effort : ne pars pas à fond sur la première montée, garde une cadence régulière, et si la cadence s'effondre ou si une douleur apparaît, baisse le décalage de résistance d'un niveau plutôt que de forcer.",12000,climbProfile(300,1050,12000,12000,4)),
-   phases:[
-     {untilS:3*60,label:"Mise en route soutenue",resistance:3,cadence:76,chainring:"Grand plateau",gear:2,note:"départ contrôlé, déjà soutenu : garde-en pour les montées"},
-     {untilS:9*60,label:"Montée 1 — tenir fort",resistance:4,cadence:76,chainring:"Grand plateau",gear:3,note:"installe-toi dans l'effort, souffle régulier, cadence stable"},
-     {untilS:12*60,label:"Relâche active",resistance:3,cadence:74,chainring:"Grand plateau",gear:2,note:"récupère sans t'arrêter, jambes toujours en prise"},
-     {untilS:18*60,label:"Montée 2 — plus dur",resistance:5,cadence:72,chainring:"Grand plateau",gear:3,note:"résistance au maximum : tiens la cadence, ne pars pas trop fort"},
-     {untilS:21*60,label:"Relâche active",resistance:3,cadence:74,chainring:"Grand plateau",gear:2,note:"récupère sans t'arrêter, prépare la dernière montée"},
-     {untilS:27*60,label:"Montée 3 — à fond",resistance:5,cadence:68,chainring:"Grand plateau",gear:4,note:"le plus dur : à fond contrôlé jusqu'au bout du bloc"},
-     {untilS:30*60,label:"Retour au calme actif",resistance:2,cadence:72,chainring:"Petit plateau",gear:3,note:"redescends progressivement, jambes légères"}]},
-  /* Séances ajoutées le 31/12/2026 à la demande d'Evan, pour ses
+    /* Séances ajoutées le 31/12/2026 à la demande d'Evan, pour ses
      objectifs via le home trainer (sortie de 100 km l'été, endurance,
-     col, force/détente), sans doublon avec les programmes existants :
-     endurance soutenue (≠ jour off doux), montée continue de col
-     (≠ intervalles de Grandes montées), force et relances explosives
-     (≠ activation de l'échauffement). Cadences de montée relevées de
+     col, force/détente), sans doublon : montée continue de col,
+     force et relances explosives. « Grandes montées — à fond » et
+     « Endurance 100 km », ajoutés puis jugés en doublon par Evan,
+     ont été supprimés le même jour. Cadences de montée relevées de
      10 tr/min après son premier test réel. */
-  {id:"program-endurance-100km",durationS:45*60,
-   tagline:"Préparer la sortie de 100 km : 45 minutes d'endurance soutenue et régulière, le format maximal de tes séances habituelles, pour construire le moteur sans à-coups.",
-   effort:{intensityPct:100,cadenceOffset:0,resistanceShift:0},
-   route:makeRoute("program-endurance-100km","Endurance 100 km — 45 minutes soutenues","45 minutes pour préparer la sortie de 100 km : mise en route, longs blocs réguliers en grand plateau, un bloc plus dur au milieu comme un faux col, puis tenue de l'effort jusqu'au bout. Régularité avant tout : c'est la durée tenue à effort soutenu qui construit l'endurance, pas les à-coups.",16000,rollingProfile(120,18,2600,7,900,3,500)),
-   phases:[
-     {untilS:6*60,label:"Mise en route",resistance:2,cadence:84,chainring:"Grand plateau",gear:1,note:"installe la cadence, effort facile"},
-     {untilS:15*60,label:"Endurance régulière",resistance:3,cadence:84,chainring:"Grand plateau",gear:2,note:"rythme de croisière, souffle contrôlé"},
-     {untilS:24*60,label:"Endurance soutenue",resistance:3,cadence:86,chainring:"Grand plateau",gear:2,note:"même braquet, cadence un peu plus haute"},
-     {untilS:33*60,label:"Faux col",resistance:4,cadence:78,chainring:"Grand plateau",gear:3,note:"le bloc dur du milieu : tiens sans t'écrouler"},
-     {untilS:42*60,label:"Tenir jusqu'au bout",resistance:3,cadence:86,chainring:"Grand plateau",gear:2,note:"fatigue présente, cadence maintenue : c'est là que ça compte"},
-     {untilS:45*60,label:"Retour au calme",resistance:2,cadence:72,chainring:"Petit plateau",gear:3,note:"redescends progressivement"}]},
-  {id:"program-col",durationS:45*60,
-   tagline:"Être meilleur en col : une montée continue de 33 minutes, de plus en plus dure, sans relâche — le complément des intervalles de Grandes montées.",
+    {id:"program-col",durationS:45*60,
+   tagline:"Être meilleur en col et préparer les 100 km : une montée continue de 33 minutes, de plus en plus dure, sans relâche.",
    effort:{intensityPct:110,cadenceOffset:0,resistanceShift:0},
    route:makeRoute("program-col","Col — montée longue de 45 minutes","45 minutes pour apprendre les cols : mise en route soutenue, puis 33 minutes de montée continue en trois paliers de plus en plus durs, sans relâche, jusqu'à la résistance 5 en grand plateau vitesse 4. Gestion de l'effort : pars contrôlé, la montée se gagne sur la durée ; si la cadence s'effondre, baisse le décalage de résistance d'un niveau.",14000,climbProfile(300,1150,14000,14000,4)),
    phases:[
@@ -917,7 +894,7 @@ var state={
   sessions:(loadJson(KEYS.sessions,[])||[]).map(normalizeSession).filter(Boolean),
   effort:savedSettings&&savedSettings.effort?Object.assign({},DEFAULT_EFFORT,savedSettings.effort):Object.assign({},DEFAULT_EFFORT),
   /* Réglages d'effort des parcours ordinaires, conservés à part pour
-     que le préréglage d'un programme (ex. 120 % pour Grandes montées)
+     que le préréglage d'un programme (ex. 110 % pour le Col)
      ne déteigne pas sur le parcours choisi ensuite. */
   routeEffort:savedSettings&&savedSettings.routeEffort?Object.assign({},DEFAULT_EFFORT,savedSettings.routeEffort):null,
   voiceOn:savedSettings?savedSettings.voiceOn!==false:true,
@@ -1236,7 +1213,7 @@ function sensorSectionHtml(){
 function programsHtml(){
   var sel=selectedRoute();
   var html='<h2 class="section cond">Parcours d\'entraînement spécifiques</h2>'+
-    '<p class="muted" style="max-width:820px">Des séances guidées au temps, pensées autour de ton <strong>tennis</strong> et de ton <strong>volley</strong> : récupération après le sport, échauffement avant, entraînement doux les jours off — et, à l\'opposé, les séances dures : <strong>Grandes montées — à fond</strong> (30 minutes d\'intervalles), <strong>Endurance 100 km</strong> (45 minutes soutenues), <strong>Col</strong> (montée continue de 33 minutes) et <strong>Force et détente</strong> (relances explosives). Dans tous les cas, la consigne (résistance, plateau, vitesse, cadence) est maintenue <strong>au moins trois minutes</strong> : au plus un changement à faire à la main toutes les trois minutes.</p>'+
+    '<p class="muted" style="max-width:820px">Des séances guidées au temps, pensées autour de ton <strong>tennis</strong> et de ton <strong>volley</strong> : récupération après le sport, échauffement avant, entraînement doux les jours off — et, à l\'opposé, les séances dures : <strong>Col</strong> (montée continue de 33 minutes, pour les cols et la sortie de 100 km) et <strong>Force et détente</strong> (relances explosives). Dans tous les cas, la consigne (résistance, plateau, vitesse, cadence) est maintenue <strong>au moins trois minutes</strong> : au plus un changement à faire à la main toutes les trois minutes.</p>'+
     '<div class="programs">';
   PROGRAMS.forEach(function(pr){
     var isSel=sel&&sel.id===pr.route.id;
@@ -1301,7 +1278,7 @@ function detailHtml(){
   var route=selectedRoute();if(!route)return"";
   var program=programForRoute(route.id);
   /* Un programme est une séance guidée au temps : sa durée est celle
-     des phases (30 minutes pour Grandes montées), pas l'estimation
+     des phases (45 minutes pour le Col), pas l'estimation
      calculée sur le profil d'illustration, qui donnait 1 h 20. */
   var stats=program
     ? statHtml("Durée de la séance",formatDuration(program.durationS))+
@@ -1444,7 +1421,7 @@ function homeHtml(){
     "<li><strong>En montée</strong> : l'effort combine <strong>résistance et braquet</strong>, car la résistance 5 seule est trop facile sur ce home trainer, et ce dès la moindre montée, même modérée (à 5 %, grand plateau, pas petit) : faux plat montant résistance 3 + grand plateau vitesse 2, montée résistance 4 + grand plateau vitesse 3, très raide et pente énorme résistance 5 + grand plateau vitesse 4. Cadence cible de plus en plus basse à mesure que le braquet durcit.</li>"+
     "<li><strong>Sur le plat</strong> : résistance 2, <strong>grand plateau, vitesse 1</strong>, cadence vive (~84 tr/min).</li>"+
     "<li><strong>En descente</strong> : résistance 1, <strong>petit plateau, vitesse 1-2</strong> et cadence cible basse — on économise pour les montées ; en descente franche, roue libre possible même si tu ne pédales quasiment pas.</li>"+
-    "<li>Les <strong>programmes doux</strong> (récupération, échauffement, jour off) gardent toujours un braquet doux, quel que soit le relief. Le programme <strong>Grandes montées — à fond</strong> est l'exception assumée : résistance et braquet très durs, par montées de six minutes séparées de relâches actives, pour apprendre à gérer un effort maximal sans exploser dès le départ.</li>"+
+    "<li>Les <strong>programmes doux</strong> (récupération, échauffement, jour off) gardent toujours un braquet doux, quel que soit le relief. Les programmes <strong>Col</strong> et <strong>Force et détente</strong> sont l'exception assumée : résistance et braquet très durs, montée continue de 33 minutes pour le premier, force assise et relances explosives pour le second.</li>"+
     "<li>Tu n'as <strong>rien à appuyer à l'écran</strong> pour la résistance : suis la consigne annoncée (écran + voix), tourne le bouton du home trainer et change de vitesse sur le vélo.</li>"+
     "<li><strong>Un seul changement à la fois, au plus toutes les trois minutes</strong> : résistance, plateau et vitesse changent ensemble, en saut direct, avec un seul bip et une seule annonce. La consigne est choisie pour les trois minutes à venir (pente médiane du tronçon) : les petites bosses et courtes descentes sont fusionnées, la consigne ne colle donc plus exactement à chaque instant du relief — c'est voulu, pour que tu restes concentré sur l'effort.</li>"+
     "<li>Les <strong>calories</strong> sont une estimation (résistance, braquet, cadence, poids), pas une mesure de puissance.</li></ul></section>";
